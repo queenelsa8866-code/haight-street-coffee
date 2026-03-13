@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>海特街咖啡 - Haight Street Coffee</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;400;500;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined" rel="stylesheet">
+    <style>
+        :root {
+            --primary-green: #7C9082;
+            --dark-text: #2D2D2D;
+            --gray-text: #5A5A5A;
+            --light-gray: #8A8A8A;
+            --bg-cream: #FAF8F5;
+            --white: #FFFFFF;
+            --border-color: #E8E4DF;
+            --footer-dark: #2D2D2D;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-cream);
+            color: var(--dark-text);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Fraunces', serif;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: var(--white);
+            padding: 24px 64px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-green);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-icon .material-symbols-outlined {
+            color: var(--white);
+            font-size: 24px;
+        }
+
+        .logo-text {
+            font-family: 'Fraunces', serif;
+            font-size: 20px;
+            font-weight: 500;
+            color: var(--dark-text);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--light-gray);
+            font-size: 14px;
+            font-weight: 400;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .nav-links a.active {
+            color: var(--dark-text);
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: var(--dark-text);
+        }
+
+        .nav-cta {
+            background: var(--primary-green);
+            color: var(--white);
+            padding: 12px 24px;
+            border-radius: 24px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .nav-cta:hover {
+            background: #6a8070;
+        }
+
+        /* Page Navigation */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            padding: 80px;
+            display: flex;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .hero-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #F0EDE8;
+            padding: 6px 12px;
+            border-radius: 16px;
+            align-self: flex-start;
+        }
+
+        .hero-badge-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--primary-green);
+            border-radius: 50%;
+        }
+
+        .hero-badge-text {
+            color: var(--gray-text);
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .hero-title {
+            font-size: 56px;
+            font-weight: 400;
+            color: var(--dark-text);
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 16px;
+            color: var(--gray-text);
+            line-height: 1.6;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn-primary, .btn-secondary {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 16px 28px;
+            border-radius: 24px;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--primary-green);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: #6a8070;
+        }
+
+        .btn-secondary {
+            background: var(--white);
+            color: var(--dark-text);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background: var(--bg-cream);
+        }
+
+        .hero-image {
+            width: 400px;
+            height: 400px;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Features Section */
+        .features-section {
+            background: var(--white);
+            padding: 80px;
+        }
+
+        .features-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .features-title {
+            font-size: 40px;
+            color: var(--dark-text);
+            margin-bottom: 12px;
+        }
+
+        .features-subtitle {
+            font-size: 16px;
+            color: var(--light-gray);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: var(--bg-cream);
+            border-radius: 20px;
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--primary-green);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .feature-icon .material-symbols-outlined {
+            color: var(--white);
+            font-size: 24px;
+        }
+
+        .feature-title {
+            font-size: 22px;
+            color: var(--dark-text);
+        }
+
+        .feature-desc {
+            font-size: 15px;
+            color: var(--gray-text);
+            line-height: 1.6;
+        }
+
+        /* Hours Section */
+        .hours-section {
+            padding: 80px;
+            background: #FAF8F5;
+        }
+
+        .hours-content {
+            display: flex;
+            gap: 64px;
+            align-items: center;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .hours-text-content {
+            flex: 1;
+        }
+
+        .hours-title {
+            font-size: 40px;
+            color: var(--dark-text);
+            margin-bottom: 16px;
+        }
+
+        .hours-address {
+            font-size: 16px;
+            color: var(--gray-text);
+            line-height: 1.8;
+            margin-bottom: 24px;
+        }
+
+        .hours-grid {
+            background: var(--white);
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .hours-row {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .hours-day {
+            font-size: 14px;
+            color: var(--dark-text);
+            font-weight: 500;
+        }
+
+        .hours-time {
+            font-size: 14px;
+            color: var(--light-gray);
+        }
+
+        .hours-image {
+            flex: 1;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .hours-image img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+        }
+
+        /* Menu Section */
+        .menu-hero {
+            padding: 60px 80px;
+            text-align: center;
+        }
+
+        .menu-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #F0EDE8;
+            padding: 6px 12px;
+            border-radius: 16px;
+            margin-bottom: 16px;
+        }
+
+        .menu-title {
+            font-size: 56px;
+            color: var(--dark-text);
+            margin-bottom: 16px;
+        }
+
+        .menu-subtitle {
+            font-size: 16px;
+            color: var(--light-gray);
+            margin-bottom: 32px;
+        }
+
+        .menu-tabs {
+            display: inline-flex;
+            background: var(--white);
+            border: 1px solid var(--border-color);
+            border-radius: 100px;
+            padding: 4px;
+            gap: 8px;
+        }
+
+        .menu-tab {
+            padding: 12px 24px;
+            border-radius: 100px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .menu-tab.active {
+            background: var(--primary-green);
+            color: var(--white);
+        }
+
+        .menu-tab:not(.active) {
+            color: var(--light-gray);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 24px;
+            padding: 0 80px 60px;
+        }
+
+        .menu-card {
+            background: var(--white);
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            height: 140px;
+        }
+
+        .menu-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .menu-item-name {
+            font-family: 'Fraunces', serif;
+            font-size: 20px;
+            color: var(--dark-text);
+        }
+
+        .menu-price {
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--dark-text);
+        }
+
+        .menu-card-desc {
+            font-size: 14px;
+            color: var(--light-gray);
+            line-height: 1.5;
+        }
+
+        /* Pastries Section */
+        .pastries-section {
+            padding: 0 80px 60px;
+        }
+
+        .pastries-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+        }
+
+        .pastries-title {
+            font-family: 'Fraunces', serif;
+            font-size: 32px;
+            color: var(--dark-text);
+        }
+
+        .pastries-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--primary-green);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .pastries-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .pastry-card {
+            background: var(--white);
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .pastry-image {
+            width: 100%;
+            height: 160px;
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .pastry-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .pastry-name {
+            font-family: 'Fraunces', serif;
+            font-size: 18px;
+            color: var(--dark-text);
+        }
+
+        .pastry-price {
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--light-gray);
+        }
+
+        /* Baristas Section */
+        .baristas-intro {
+            background: var(--white);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 60px 80px;
+            margin: 40px 80px;
+        }
+
+        .baristas-intro-content {
+            display: flex;
+            gap: 48px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .baristas-intro-image {
+            width: 400px;
+            height: 280px;
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .baristas-intro-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .baristas-intro-text {
+            width: 400px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .baristas-intro-title {
+            font-family: 'Fraunces', serif;
+            font-size: 32px;
+            color: var(--dark-text);
+        }
+
+        .baristas-intro-body {
+            font-size: 15px;
+            color: var(--gray-text);
+            line-height: 1.7;
+        }
+
+        /* Team Section */
+        .team-section {
+            padding: 0 80px 60px;
+        }
+
+        .team-header {
+            margin-bottom: 40px;
+        }
+
+        .team-title {
+            font-family: 'Fraunces', serif;
+            font-size: 32px;
+            color: var(--dark-text);
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .barista-card {
+            background: var(--white);
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .barista-avatar {
+            width: 120px;
+            height: 120px;
+            background: #F0EDE8;
+            border-radius: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+        }
+
+        .barista-avatar .material-symbols-outlined {
+            color: #ADADAD;
+            font-size: 60px;
+        }
+
+        .barista-name {
+            font-family: 'Fraunces', serif;
+            font-size: 22px;
+            color: var(--dark-text);
+            text-align: center;
+        }
+
+        .barista-role {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--primary-green);
+            text-align: center;
+        }
+
+        .barista-bio {
+            font-size: 14px;
+            color: var(--gray-text);
+            line-height: 1.6;
+            text-align: center;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--footer-dark);
+            padding: 60px 80px 40px;
+        }
+
+        .footer-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 60px;
+            margin-bottom: 40px;
+        }
+
+        .footer-brand {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-logo-icon {
+            width: 36px;
+            height: 36px;
+            background: var(--primary-green);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .footer-logo-icon .material-symbols-outlined {
+            color: var(--white);
+            font-size: 22px;
+        }
+
+        .footer-logo-text {
+            font-family: 'Fraunces', serif;
+            font-size: 18px;
+            color: var(--white);
+        }
+
+        .footer-tagline {
+            font-size: 14px;
+            color: var(--light-gray);
+            line-height: 1.8;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 80px;
+        }
+
+        .footer-col {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .footer-col-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--white);
+        }
+
+        .footer-col a {
+            font-size: 14px;
+            color: var(--light-gray);
+            text-decoration: none;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .footer-col a:hover {
+            color: var(--white);
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 24px;
+            border-top: 1px solid #3D3D3D;
+        }
+
+        .footer-copyright {
+            font-size: 13px;
+            color: var(--light-gray);
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 20px;
+        }
+
+        .footer-social .material-symbols-outlined {
+            color: var(--light-gray);
+            font-size: 20px;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .footer-social .material-symbols-outlined:hover {
+            color: var(--white);
+        }
+
+        /* Smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">
+            <div class="logo-icon">
+                <span class="material-symbols-outlined">local_cafe</span>
+            </div>
+            <span class="logo-text">HAIGHT STREET COFFEE</span>
+        </div>
+        <div class="nav-links">
+            <a onclick="showPage('home')" id="nav-home" class="active">首页</a>
+            <a onclick="showPage('menu')" id="nav-menu">菜单</a>
+            <a onclick="showPage('baristas')" id="nav-baristas">咖啡师</a>
+        </div>
+        <a href="#" class="nav-cta">在线订购</a>
+    </nav>
+
+    <!-- Home Page -->
+    <div id="home" class="page active">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <div class="hero-badge-dot"></div>
+                    <span class="hero-badge-text">成立于 1967 年 • 海特 - 阿什伯里</span>
+                </div>
+                <h1 class="hero-title">用心制作每一杯咖啡<br>旧金山海特区的地道风味</h1>
+                <p class="hero-subtitle">小批量烘焙咖啡豆，手工糕点，海特区的创意精神在此延续。<br>每一杯咖啡都有一个故事。</p>
+                <div class="hero-buttons">
+                    <button class="btn-primary" onclick="showPage('menu')">
+                        <span class="material-symbols-outlined">coffee</span>
+                        查看菜单
+                    </button>
+                    <button class="btn-secondary" onclick="showPage('baristas')">
+                        我们的故事
+                    </button>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1763469024706-008cfb2acac3?w=800&q=80" alt="咖啡店内部">
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features-section">
+            <div class="features-header">
+                <h2 class="features-title">我们的独特之处</h2>
+                <p class="features-subtitle">三代咖啡工艺，传承海特区</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <span class="material-symbols-outlined">local_drink</span>
+                    </div>
+                    <h3 class="feature-title">小批量烘焙</h3>
+                    <p class="feature-desc">每周店内新鲜烘焙，<br>呈现最佳风味和复杂口感。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <span class="material-symbols-outlined">favorite</span>
+                    </div>
+                    <h3 class="feature-title">社区共有</h3>
+                    <p class="feature-desc">自 1967 年以来，<br>这里是艺术家、音乐家和当地人的<br>聚集地。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <span class="material-symbols-outlined">eco</span>
+                    </div>
+                    <h3 class="feature-title">可持续采购</h3>
+                    <p class="feature-desc">与农民建立直接贸易关系，<br>确保公平工资和环境保护。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Hours Section -->
+        <section class="hours-section">
+            <div class="hours-content">
+                <div class="hours-text-content">
+                    <h2 class="hours-title">欢迎光临</h2>
+                    <p class="hours-address">海特街 1698 号<br>加利福尼亚州旧金山 94117</p>
+                    <div class="hours-grid">
+                        <div class="hours-row">
+                            <span class="hours-day">周一至周五</span>
+                            <span class="hours-time">上午 6:30 - 晚上 7:00</span>
+                        </div>
+                        <div class="hours-row">
+                            <span class="hours-day">周六</span>
+                            <span class="hours-time">上午 7:00 - 晚上 8:00</span>
+                        </div>
+                        <div class="hours-row">
+                            <span class="hours-day">周日</span>
+                            <span class="hours-time">上午 8:00 - 下午 6:00</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hours-image">
+                    <img src="https://images.unsplash.com/photo-1710368860334-5c437e58577d?w=800&q=80" alt="海特街建筑">
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <div class="footer-logo-icon">
+                            <span class="material-symbols-outlined">local_cafe</span>
+                        </div>
+                        <span class="footer-logo-text">海特街咖啡</span>
+                    </div>
+                    <p class="footer-tagline">咖啡 • 社区 • 工艺<br>始于 1967 年</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-col">
+                        <h4 class="footer-col-title">导航</h4>
+                        <a onclick="showPage('home')">首页</a>
+                        <a onclick="showPage('menu')">菜单</a>
+                        <a onclick="showPage('baristas')">咖啡师</a>
+                    </div>
+                    <div class="footer-col">
+                        <h4 class="footer-col-title">营业时间</h4>
+                        <span>周一至周五：上午 6:30 - 晚上 7:00</span>
+                        <span>周六至周日：上午 7:00 - 下午 6:00</span>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span class="footer-copyright">© 2024 海特街咖啡</span>
+                <div class="footer-social">
+                    <span class="material-symbols-outlined">chat</span>
+                    <span class="material-symbols-outlined">photo_camera</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Menu Page -->
+    <div id="menu" class="page">
+        <!-- Menu Hero -->
+        <section class="menu-hero">
+            <div class="menu-badge">
+                <div class="hero-badge-dot"></div>
+                <span class="hero-badge-text">用心制作</span>
+            </div>
+            <h1 class="menu-title">我们的菜单</h1>
+            <p class="menu-subtitle">从经典意式咖啡到季节特饮</p>
+            <div class="menu-tabs">
+                <div class="menu-tab active">咖啡</div>
+                <div class="menu-tab">茶和更多</div>
+                <div class="menu-tab">糕点</div>
+            </div>
+        </section>
+
+        <!-- Menu Grid -->
+        <section class="menu-grid">
+            <div class="menu-card">
+                <div class="menu-card-header">
+                    <span class="menu-item-name">招牌意式浓缩</span>
+                    <span class="menu-price">$3.50</span>
+                </div>
+                <p class="menu-card-desc">我们的招牌咖啡，带有<br>巧克力和焦糖风味</p>
+            </div>
+            <div class="menu-card">
+                <div class="menu-card-header">
+                    <span class="menu-item-name">卡布奇诺</span>
+                    <span class="menu-price">$4.50</span>
+                </div>
+                <p class="menu-card-desc">意式浓缩搭配丝滑蒸奶<br>和奶泡</p>
+            </div>
+            <div class="menu-card">
+                <div class="menu-card-header">
+                    <span class="menu-item-name">柯塔多</span>
+                    <span class="menu-price">$4.00</span>
+                </div>
+                <p class="menu-card-desc">等量的意式浓缩和温牛奶</p>
+            </div>
+            <div class="menu-card">
+                <div class="menu-card-header">
+                    <span class="menu-item-name">拿铁</span>
+                    <span class="menu-price">$5.00</span>
+                </div>
+                <p class="menu-card-desc">意式浓缩搭配蒸奶和<br>少量奶泡</p>
+            </div>
+            <div class="menu-card">
+                <div class="menu-card-header">
+                    <span class="menu-item-name">摩卡</span>
+                    <span class="menu-price">$5.50</span>
+                </div>
+                <p class="menu-card-desc">意式浓缩搭配巧克力和<br>蒸奶</p>
+            </div>
+            <div class="menu-card">
+                <div class="menu-card-header">
+                    <span class="menu-item-name">冷萃咖啡</span>
+                    <span class="menu-price">$5.00</span>
+                </div>
+                <p class="menu-card-desc">萃取 18 小时，口感顺滑<br>浓郁</p>
+            </div>
+        </section>
+
+        <!-- Pastries Section -->
+        <section class="pastries-section">
+            <div class="pastries-header">
+                <h2 class="pastries-title">新鲜糕点</h2>
+                <div class="pastries-link">
+                    <span>查看全部</span>
+                    <span class="material-symbols-outlined">arrow_forward</span>
+                </div>
+            </div>
+            <div class="pastries-grid">
+                <div class="pastry-card">
+                    <div class="pastry-image">
+                        <img src="https://images.unsplash.com/photo-1608100743854-decfbbea206e?w=400&q=80" alt="牛角包">
+                    </div>
+                    <span class="pastry-name">黄油牛角包</span>
+                    <span class="pastry-price">$4.50</span>
+                </div>
+                <div class="pastry-card">
+                    <div class="pastry-image">
+                        <img src="https://images.unsplash.com/photo-1617588010759-4ce5763c11bd?w=400&q=80" alt="麦芬">
+                    </div>
+                    <span class="pastry-name">蓝莓麦芬</span>
+                    <span class="pastry-price">$4.00</span>
+                </div>
+                <div class="pastry-card">
+                    <div class="pastry-image">
+                        <img src="https://images.unsplash.com/photo-1756137949321-99b24f0582b6?w=400&q=80" alt="肉桂卷">
+                    </div>
+                    <span class="pastry-name">肉桂卷</span>
+                    <span class="pastry-price">$5.00</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <div class="footer-logo-icon">
+                            <span class="material-symbols-outlined">local_cafe</span>
+                        </div>
+                        <span class="footer-logo-text">海特街咖啡</span>
+                    </div>
+                    <p class="footer-tagline">咖啡 • 社区 • 工艺<br>始于 1967 年</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-col">
+                        <h4 class="footer-col-title">导航</h4>
+                        <a onclick="showPage('home')">首页</a>
+                        <a onclick="showPage('menu')">菜单</a>
+                        <a onclick="showPage('baristas')">咖啡师</a>
+                    </div>
+                    <div class="footer-col">
+                        <h4 class="footer-col-title">营业时间</h4>
+                        <span>周一至周五：上午 6:30 - 晚上 7:00</span>
+                        <span>周六至周日：上午 7:00 - 下午 6:00</span>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span class="footer-copyright">© 2024 海特街咖啡</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Baristas Page -->
+    <div id="baristas" class="page">
+        <!-- Baristas Hero -->
+        <section class="menu-hero">
+            <div class="menu-badge">
+                <div class="hero-badge-dot"></div>
+                <span class="hero-badge-text">认识团队</span>
+            </div>
+            <h1 class="menu-title">为您制作咖啡的艺术家</h1>
+            <p class="menu-subtitle">充满热情的咖啡工匠，为每一杯饮品倾注心血</p>
+        </section>
+
+        <!-- Baristas Intro -->
+        <section class="baristas-intro">
+            <div class="baristas-intro-content">
+                <div class="baristas-intro-image">
+                    <img src="https://images.unsplash.com/photo-1767973162267-045128c9a991?w=800&q=80" alt="咖啡店内部">
+                </div>
+                <div class="baristas-intro-text">
+                    <h2 class="baristas-intro-title">我们的故事</h2>
+                    <p class="baristas-intro-body">我们不只是咖啡师——我们是咖啡工匠、<br>海特区的创意精神守护者。<br>我们团队的每个成员都有独特的技能和热情，<br>从拉花艺术冠军到现场音乐策划。<br>当您光临时，您不只是来喝咖啡，<br>更是成为我们大家庭的一员。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Team Section -->
+        <section class="team-section">
+            <div class="team-header">
+                <h2 class="team-title">认识我们的咖啡师</h2>
+            </div>
+            <div class="team-grid">
+                <div class="barista-card">
+                    <div class="barista-avatar">
+                        <span class="material-symbols-outlined">person</span>
+                    </div>
+                    <h3 class="barista-name">Maya Chen</h3>
+                    <span class="barista-role">首席咖啡师 • 8 年</span>
+                    <p class="barista-bio">拉花艺术冠军和咖啡纯粹主义者。<br>Maya 负责采购我们的单一产地咖啡豆并培训团队。</p>
+                </div>
+                <div class="barista-card">
+                    <div class="barista-avatar">
+                        <span class="material-symbols-outlined">person</span>
+                    </div>
+                    <h3 class="barista-name">Marcus Johnson</h3>
+                    <span class="barista-role">意式浓缩专家 • 5 年</span>
+                    <p class="barista-bio">调配完美萃取是 Marcus 的超能力。<br>当地音乐家和黑胶唱片收藏家。</p>
+                </div>
+                <div class="barista-card">
+                    <div class="barista-avatar">
+                        <span class="material-symbols-outlined">person</span>
+                    </div>
+                    <h3 class="barista-name">Sophie Rodriguez</h3>
+                    <span class="barista-role">糕点主厨 • 3 年</span>
+                    <p class="barista-bio">每天新鲜烘焙所有糕点。<br>在巴黎接受培训，将欧洲技术带到海特区。</p>
+                </div>
+                <div class="barista-card">
+                    <div class="barista-avatar">
+                        <span class="material-symbols-outlined">person</span>
+                    </div>
+                    <h3 class="barista-name">Jake Thompson</h3>
+                    <span class="barista-role">咖啡教育师 • 4 年</span>
+                    <p class="barista-bio">主持每周咖啡品鉴会。Jake 可以连续几个小时<br>讲述冲泡方法和产地故事。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <div class="footer-logo-icon">
+                            <span class="material-symbols-outlined">local_cafe</span>
+                        </div>
+                        <span class="footer-logo-text">海特街咖啡</span>
+                    </div>
+                    <p class="footer-tagline">咖啡 • 社区 • 工艺<br>始于 1967 年</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-col">
+                        <h4 class="footer-col-title">导航</h4>
+                        <a onclick="showPage('home')">首页</a>
+                        <a onclick="showPage('menu')">菜单</a>
+                        <a onclick="showPage('baristas')">咖啡师</a>
+                    </div>
+                    <div class="footer-col">
+                        <h4 class="footer-col-title">营业时间</h4>
+                        <span>周一至周五：上午 6:30 - 晚上 7:00</span>
+                        <span>周六至周日：上午 7:00 - 下午 6:00</span>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span class="footer-copyright">© 2024 海特街咖啡</span>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+
+            // Remove active from all nav links
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+            });
+
+            // Show selected page
+            document.getElementById(pageId).classList.add('active');
+
+            // Set active nav link
+            document.getElementById('nav-' + pageId).classList.add('active');
+
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Menu tab functionality
+        document.querySelectorAll('.menu-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
